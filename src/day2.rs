@@ -17,7 +17,7 @@ enum Color{
 
 /// solution to the problem
 pub fn solution() -> i32{
-    let input = load_generic_input_file("2");
+    let input = load_generic_input_file(DAY_PART1);
     let data = parse_input(input);
 
     let mut head = Color::Red;
