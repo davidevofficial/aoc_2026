@@ -2,78 +2,82 @@
 use crate::load_generic_input_file;
 use crate::lines_from_bytes;
 
-pub const DAY_PART1: &str = "1";
-pub const DAY_PART2: &str = "1";
+pub const DAY_PART1: &str = "2";
+pub const DAY_PART2: &str = "2";
 
-#[derive(Debug, Default, PartialEq)]
-struct DataStructure{
-    n: i32
+#[derive(Debug, PartialEq, Clone, Copy)]
+enum Color{
+    Red = 0,
+    Orange = 1,
+    Yellow = 2,
+    Green = 3,
+    Blue = 4,
+    Violet = 5,
 }
 
 /// solution to the problem
 pub fn solution() -> i32{
-    let input = load_generic_input_file(DAY_PART1);
+    let input = load_generic_input_file("2");
     let data = parse_input(input);
-    let mut fake_hashmap = [0;1000];
+
+    let mut head = Color::Red;
+    let mut travel = 0;
+
     for d in data{
-        fake_hashmap[d.n as usize] += 1;
-    }
-    let mut m_1 = (0,0);
-    let mut m_2 = (0,0);
-    let mut m_3 = (0,0);
-    for (i,value) in fake_hashmap.iter().enumerate(){
-        if *value > m_1.1{
-            m_3 = (m_2.0, m_2.1);
-            m_2 = (m_1.0, m_1.1);
-            m_1 = (i, *value);
-        } else if *value > m_2.1{
-            m_3 = (m_2.0, m_2.1);
-            m_2 = (i, *value);
-        }else if *value > m_3.1{
-            m_3 = (i, *value);
+        if d.clone() as i32 <= head.clone() as i32{
+            travel +=  6 - (head.clone() as i32 - d.clone() as i32);
+        }else{
+            travel += d.clone() as i32 - head.clone() as i32
         }
+        head = d.clone();
     }
-    return m_1.0 as i32 * m_2.0 as i32 * m_3.0 as i32;
+    return travel;
 }
 
 /// solution to the problem / part2
 pub fn solution_part2() -> i32{
-    let input = load_generic_input_file(DAY_PART2);
+    let input = load_generic_input_file(DAY_PART1);
     let data = parse_input(input);
-
-    let mut fake_hashmap = [9999;1000];
+    let mut count_colors = [0,0,0,0,0,0];
     for d in data{
-        fake_hashmap[d.n as usize] -= 1;
+        count_colors[d as usize] += 1;
     }
-    let mut m_1 = (0,0);
-    let mut m_2 = (0,0);
-    let mut m_3 = (0,0);
-    for (i,value) in fake_hashmap.iter().enumerate(){
-        if value == &9999{
-            continue;
+    let mut res = 0;
+    let mut temp = 0;
+    res += count_colors[0] * 6;
+    for i in 1..6{
+        if count_colors[6-i] != 0{
+            res += 5;
+            res += temp;
+            temp = 0;
+            res += (count_colors[6-i] - 1) * 6;
         }
-        if *value > m_1.1{
-            m_3 = (m_2.0, m_2.1);
-            m_2 = (m_1.0, m_1.1);
-            m_1 = (i, *value);
-        } else if *value > m_2.1{
-            m_3 = (m_2.0, m_2.1);
-            m_2 = (i, *value);
-        }else if *value > m_3.1{
-            m_3 = (i, *value);
+        if count_colors[6-i] == 0{
+            temp -= 1;
         }
+
     }
-    return m_1.0 as i32 * m_2.0 as i32 * m_3.0 as i32;
+    return res;
 
 }
 
 /// Parses the input to return the data structure to resolve the problem
-fn parse_input(input: Vec<u8>) -> Vec<DataStructure>{
+fn parse_input(input: Vec<u8>) -> Vec<Color>{
     let lines = lines_from_bytes(input);
     let mut vector = Vec::new();
     for line in lines{
-        let x: i32 = String::from_utf8(line[0..line.len()-1].to_vec()).unwrap().parse().unwrap();
-        vector.push(DataStructure { n: x });
+        for i in line{
+            match i{
+                b'r' => vector.push(Color::Red),
+                b'o' => vector.push(Color::Orange),
+                b'y' => vector.push(Color::Yellow),
+                b'g' => vector.push(Color::Green),
+                b'b' => vector.push(Color::Blue),
+                b'v' => vector.push(Color::Violet),
+                b'\n' => {},
+                _ => vector.push(Color::Red),
+            }
+        }
     }
     vector
 }
@@ -83,93 +87,68 @@ mod tests {
     use super::*;
 
     #[test]
-    fn day1() {
-        let input = load_generic_input_file("test_1");
+    fn day2() {
+        let input = load_generic_input_file("test_2_0");
         let data = parse_input(input);
-        let mut fake_hashmap = [0;1000];
+
+        let mut head = Color::Red;
+        let mut travel = 0;
+
         for d in data{
-            fake_hashmap[d.n as usize] += 1;
-        }
-        let mut m_1 = (0,0);
-        let mut m_2 = (0,0);
-        let mut m_3 = (0,0);
-        for (i,value) in fake_hashmap.iter().enumerate(){
-            if *value > m_1.1{
-                m_3 = (m_2.0, m_2.1);
-                m_2 = (m_1.0, m_1.1);
-                m_1 = (i, *value);
-            } else if *value > m_2.1{
-                m_3 = (m_2.0, m_2.1);
-                m_2 = (i, *value);
-            }else if *value > m_3.1{
-                m_3 = (i, *value);
+            if d.clone() as i32 <= head.clone() as i32{
+                travel +=  6 - (head.clone() as i32 - d.clone() as i32);
+            }else{
+                travel += d.clone() as i32 - head.clone() as i32
             }
+            head = d.clone();
         }
-
-        assert_eq!(m_1.0, 57);
-        assert_eq!(m_2.0, 43);
-        assert_eq!(m_3.0, 76);
-        assert_eq!(m_1.0 * m_2.0 * m_3.0, 186276);
-
-
-
+        assert_eq!(travel, 11)
     }
 
     #[test]
-    fn day1_part2() {
-        let input = load_generic_input_file("test_1");
+    fn day2_part2() {
+        let input = load_generic_input_file("test_2_1");
         let data = parse_input(input);
-
-        let mut fake_hashmap = [9999;1000];
+        let mut count_colors = [0,0,0,0,0,0];
         for d in data{
-            fake_hashmap[d.n as usize] -= 1;
+            count_colors[d as usize] += 1;
         }
-        let mut m_1 = (0,0);
-        let mut m_2 = (0,0);
-        let mut m_3 = (0,0);
-        for (i,value) in fake_hashmap.iter().enumerate(){
-            if value == &9999{
-                continue;
+        // Actually, there was no green in my 2.txt but I'll make it flexible anyways
+        let mut res = 0;
+        let mut temp = 0;
+        res += count_colors[0] * 6;
+        for i in 1..6{
+            if count_colors[6-i] != 0{
+                res += 5;
+                res += temp;
+                temp = 0;
+                res += (count_colors[6-i] - 1) * 6;
             }
-            if *value > m_1.1{
-                m_3 = (m_2.0, m_2.1);
-                m_2 = (m_1.0, m_1.1);
-                m_1 = (i, *value);
-            } else if *value > m_2.1{
-                m_3 = (m_2.0, m_2.1);
-                m_2 = (i, *value);
-            }else if *value > m_3.1{
-                m_3 = (i, *value);
+            if count_colors[6-i] == 0{
+                temp -= 1;
             }
+
         }
-        dbg!(m_1);
-        assert_eq!(m_1.0 + m_2.0 + m_3.0, 45 + 78 + 55);
-        assert_eq!(m_1.0 * m_2.0 * m_3.0, 193050);
-        // apply transformation of data
 
 
-        assert!(true);
+        assert_eq!(res, 33);
+
     }
 
     /// Check whether the parser is correct
     #[test]
     fn check_the_parser() {
-        let input = load_generic_input_file("test_1");
+        let input = load_generic_input_file("test_2_0");
         let data = parse_input(input);
-        assert_eq!(DataStructure{ n: 57 }, data[0]);
-        assert_eq!(DataStructure{ n: 57 }, data[1]);
-        assert_eq!(DataStructure{ n: 55 }, data[2]);
+        assert_eq!(Color::Red, data[0]);
+        assert_eq!(Color::Orange, data[1]);
+        assert_eq!(Color::Yellow, data[2]);
 
         let input = load_generic_input_file(DAY_PART1);
         let data = parse_input(input);
-        assert_eq!(DataStructure{ n: 635 }, data[0]);
-        assert_eq!(DataStructure{ n: 245 }, data[1]);
-        assert_eq!(DataStructure{ n: 837 }, data[2]);
-
-        // let input = load_generic_input_file(DAY_PART2);
-        // let data = parse_input(input);
-        // No transformation is needed
-        // assert_eq!(DataStructure::default(), data[0]);
+        assert_eq!(Color::Orange, data[0]);
+        assert_eq!(Color::Orange, data[1]);
+        assert_eq!(Color::Yellow, data[2]);
     }
 
 }
