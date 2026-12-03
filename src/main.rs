@@ -1,5 +1,5 @@
 mod day0;
-
+mod day1;
 
 use std::time;
 fn main() {
@@ -13,6 +13,16 @@ fn main() {
     dbg!(duration);
     let start = time::Instant::now();
     dbg!(day0::solution_part2());
+    let duration = start.elapsed();
+    dbg!(duration);
+
+    //DAY 1
+    let start = time::Instant::now();
+    dbg!(day1::solution());
+    let duration = start.elapsed();
+    dbg!(duration);
+    let start = time::Instant::now();
+    dbg!(day1::solution_part2());
     let duration = start.elapsed();
     dbg!(duration);
 
