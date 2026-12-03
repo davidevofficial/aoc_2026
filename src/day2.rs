@@ -36,7 +36,7 @@ pub fn solution() -> i32{
 
 /// solution to the problem / part2
 pub fn solution_part2() -> i32{
-    let input = load_generic_input_file(DAY_PART1);
+    let input = load_generic_input_file(DAY_PART2);
     let data = parse_input(input);
     let mut count_colors = [0,0,0,0,0,0];
     for d in data{
