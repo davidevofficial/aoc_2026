@@ -2,8 +2,8 @@
 use crate::load_generic_input_file;
 use crate::lines_from_bytes;
 
-pub const DAY_PART1: &str = "4";
-pub const DAY_PART2: &str = "4";
+const DAY_PART1: &str = "4";
+const DAY_PART2: &str = "4";
 
 #[derive(Debug, PartialEq, Clone, Copy, Default)]
 enum Color{
@@ -26,7 +26,7 @@ struct ColorLine{
 }
 /// solution to the problem
 pub fn solution() -> i32{
-    let input = load_generic_input_file("4");
+    let input = load_generic_input_file(DAY_PART1);
     let data = parse_input(input);
     let mut res = 0;
     // Itera ogni linea
@@ -59,7 +59,7 @@ pub fn solution() -> i32{
 
 /// solution to the problem / part2
 pub fn solution_part2() -> i32{
-    let input = load_generic_input_file("4");
+    let input = load_generic_input_file(DAY_PART2);
     let data = parse_input_part_2(input);
     let mut res = 0;
 
