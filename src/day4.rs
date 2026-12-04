@@ -1,4 +1,3 @@
-//! Test file / Structure that days follow
 use crate::load_generic_input_file;
 use crate::lines_from_bytes;
 

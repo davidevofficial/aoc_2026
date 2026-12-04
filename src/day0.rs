@@ -2,8 +2,8 @@
 use crate::load_generic_input_file;
 use crate::lines_from_bytes;
 
-pub const DAY_PART1: &str = "0";
-pub const DAY_PART2: &str = "0";
+const DAY_PART1: &str = "0";
+const DAY_PART2: &str = "0";
 
 #[derive(Debug, Default, PartialEq)]
 struct DataStructure{

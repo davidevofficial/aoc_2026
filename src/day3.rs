@@ -1,9 +1,8 @@
-//! Test file / Structure that days follow
 use crate::load_generic_input_file;
 use crate::lines_from_bytes;
 
-pub const DAY_PART1: &str = "3";
-pub const DAY_PART2: &str = "3";
+const DAY_PART1: &str = "3";
+const DAY_PART2: &str = "3";
 
 #[derive(Debug, PartialEq, Clone, Default)]
 struct Matrix{

@@ -1,9 +1,8 @@
-//! Test file / Structure that days follow
 use crate::load_generic_input_file;
 use crate::lines_from_bytes;
 
-pub const DAY_PART1: &str = "2";
-pub const DAY_PART2: &str = "2";
+const DAY_PART1: &str = "2";
+const DAY_PART2: &str = "2";
 
 #[derive(Debug, PartialEq, Clone, Copy)]
 enum Color{
