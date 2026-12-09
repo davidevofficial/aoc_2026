@@ -1,0 +1,3 @@
+[5] [*6] [1->9] [oct] [/3] [3] [*7] [bksp] [0->9]
+// I will not load the file or parse the file but rather hardcode the values since it actually requiers more time writing the parser than hardcoiding the functions.
+// If I have time I will write the parser
